@@ -64,8 +64,16 @@ const cards = [
       return (
         <p>
           Avnish Deshmukh is a robotics enthusiast passionate about
-          electronics, coding, and mechanical design. Know more about him at
-          avnish2105.github.io.
+          electronics, coding, and mechanical design. Know more about him at{" "}
+          <a
+            href="https://avnish2105.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-400 underline hover:text-blue-300"
+          >
+            avnish2105.github.io
+          </a>
+          .
         </p>
       );
     },
@@ -327,7 +335,7 @@ const cards = [
     content: () => {
       return (
         <p>
-          S. Balamurugan is an integral member of the MIT Tech Team’s Circuits Department, having joined in August 2023. A second-year BTech student, he possesses a strong foundation in embedded systems, with hands-on experience in embedded programming using HAL drivers and register-level coding. He actively contributes to both technical and operational aspects of the team, including finance and management (F&M) for the club. In addition to his technical responsibilities, Bala is involved in various non-technical initiatives, ensuring the smooth functioning of the team. With a keen interest in robotics and automation, he brings a reliable and versatile approach to his role within the MIT Tech Team.
+          S. Balamurugan possesses a strong foundation in embedded systems, with hands-on experience in embedded programming using HAL drivers and register-level coding. He actively contributes to both technical and operational aspects of the team, including finance and management (F&M) for the club. In addition to his technical responsibilities, Bala is involved in various non-technical initiatives, ensuring the smooth functioning of the team. With a keen interest in robotics and automation, he brings a reliable and versatile approach to his role within the MIT Tech Team.
 
         </p>
       );
@@ -479,21 +487,6 @@ const team2025_26Cards: typeof cards = [
                 passion for robotics and automation, he has a strong interest in
                 game development, bringing a versatile approach to his role in
                 the team.
-              </p>
-            );
-          },
-        };
-      }
-      if (card.title === "Avnish Deshmukh") {
-        return {
-          ...card,
-          description: "Vice-Captain👨‍✈️ - Controls",
-          content: () => {
-            return (
-              <p>
-                Avnish Deshmukh is the Vice-Captain of the team and a robotics
-                enthusiast passionate about electronics, coding, and mechanical
-                design. Know more about him at avnish2105.github.io.
               </p>
             );
           },
@@ -662,7 +655,17 @@ const team2025_26Cards: typeof cards = [
           technical background. His skill set bridges hardware, software, and
           security - including PCB and digital circuit design, Raspberry Pi,
           ESP32, sensor interfacing, ROS2, C and Python programming, networking,
-          virtual machines, local LLMs, cybersecurity, and ethical hacking.
+          virtual machines, local LLMs, cybersecurity, and ethical hacking. Know
+          more about him at{" "}
+          <a
+            href="https://arjunkulkarni0208.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-400 underline hover:text-blue-300"
+          >
+            arjunkulkarni0208.github.io
+          </a>
+          .
         </p>
       );
     },
@@ -704,56 +707,86 @@ const currentTeamRemoved = new Set([
 ]);
 
 const currentTeamCards: typeof cards = reorderByTitles(
-  team2025_26Cards
-    .filter((card) => !currentTeamRemoved.has(card.title))
-    .map((card) => {
-      if (card.title === "Shreeya Suresh") {
-        return { ...card, description: "Co-Head - Controls" };
-      }
-      if (card.title === "Kishan Naik") {
-        return { ...card, description: "Co-Head - Circuits" };
-      }
-      if (card.title === "Jayesh Sangave") {
-        return {
-          ...card,
-          description: "Controls",
-          content: () => {
-            return (
-              <p>
-                Jayesh Sangave is an integral member of the MIT Tech
-                Team&apos;s Controls Department, having joined in August 2023. A
-                BTech CSE student, he has a solid foundation in microcontrollers
-                and embedded systems, contributing to both technical and
-                operational aspects, including finance and management (F&amp;M)
-                for the club. Currently expanding his skill set in computer
-                vision and ROS2, Jayesh is involved in various tech and non-tech
-                initiatives, ensuring the team&apos;s smooth functioning.
-                Alongside his passion for robotics and automation, he has a
-                strong interest in game development, bringing a versatile
-                approach to his role in the team.
-              </p>
-            );
-          },
-        };
-      }
-      if (card.title === "Avnish Deshmukh") {
-        return {
-          ...card,
-          description: "Controls",
-          content: () => {
-            return (
-              <p>
-                Avnish Deshmukh is a robotics enthusiast passionate about
-                electronics, coding, and mechanical design. Know more about him
-                at avnish2105.github.io.
-              </p>
-            );
-          },
-        };
-      }
-      return card;
-    }),
-  ["Vedant Pawar", "Rameshwar Swami", "Arjun Kulkarni"]
+  [
+    ...team2025_26Cards
+      .filter((card) => !currentTeamRemoved.has(card.title))
+      .map((card) => {
+        if (card.title === "Shreeya Suresh") {
+          return { ...card, description: "Co-Head - Controls" };
+        }
+        if (card.title === "Kishan Naik") {
+          return { ...card, description: "Co-Head - Circuits" };
+        }
+        if (card.title === "Jayesh Sangave") {
+          return {
+            ...card,
+            description: "Controls",
+            content: () => {
+              return (
+                <p>
+                  Jayesh Sangave is an integral member of the MIT Tech
+                  Team&apos;s Controls Department, having joined in August 2023.
+                  A BTech CSE student, he has a solid foundation in
+                  microcontrollers and embedded systems, contributing to both
+                  technical and operational aspects, including finance and
+                  management (F&amp;M) for the club. Currently expanding his
+                  skill set in computer vision and ROS2, Jayesh is involved in
+                  various tech and non-tech initiatives, ensuring the
+                  team&apos;s smooth functioning. Alongside his passion for
+                  robotics and automation, he has a strong interest in game
+                  development, bringing a versatile approach to his role in the
+                  team.
+                </p>
+              );
+            },
+          };
+        }
+        if (card.title === "Avnish Deshmukh") {
+          return {
+            ...card,
+            description: "Controls",
+            content: () => {
+              return (
+                <p>
+                  Avnish Deshmukh is a robotics enthusiast passionate about
+                  electronics, coding, and mechanical design. Know more about
+                  him at{" "}
+                  <a
+                    href="https://avnish2105.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 underline hover:text-blue-300"
+                  >
+                    avnish2105.github.io
+                  </a>
+                  .
+                </p>
+              );
+            },
+          };
+        }
+        return card;
+      }),
+    {
+      description: "Non-Tech",
+      title: "S. Balamurugan",
+      src: "/team/Bala.JPG",
+      ctaLink: "https://www.linkedin.com/in/s-balamurugan-11598531a/",
+      content: () => {
+        return (
+          <p>
+            S. Balamurugan possesses a strong foundation in embedded systems,
+            with hands-on experience in embedded programming using HAL drivers
+            and register-level coding. He actively contributes to operational
+            and non-technical aspects of the team, including finance and
+            management (F&amp;M) for the club, ensuring the smooth functioning
+            of the team.
+          </p>
+        );
+      },
+    },
+  ],
+  ["Vedant Pawar", "Rameshwar Swami", "S. Balamurugan", "Arjun Kulkarni"]
 );
 
 const batchCards: Record<BatchValue, typeof cards> = {
@@ -785,6 +818,7 @@ const batchCards: Record<BatchValue, typeof cards> = {
       "Harsh Chourasia",
       "Danish Tapia",
       "Rishit Darwade",
+      "Avnish Deshmukh",
       "Samyak Kharat",
       "Amruta Panda",
       "Shreeya Suresh",
