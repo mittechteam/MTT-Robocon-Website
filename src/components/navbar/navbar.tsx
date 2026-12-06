@@ -63,10 +63,17 @@ function Navbar({ className }: { className?: string }) {
               >
                 <button
                   type="button"
-                  onClick={() => handleNavigate("/team?team=2025-26")}
+                  onClick={() => handleNavigate("/team?team=current")}
                   className="py-1 text-left text-sm font-spaceGrotesk text-gray-300 hover:text-[#c73808]"
                 >
                   Current Team
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNavigate("/team?team=2025-26")}
+                  className="mt-1 py-1 text-left text-sm font-spaceGrotesk text-gray-300 hover:text-[#c73808]"
+                >
+                  2025–26 Team
                 </button>
                 <button
                   type="button"
