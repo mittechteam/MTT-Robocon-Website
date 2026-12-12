@@ -16,7 +16,6 @@ const images = [
   "/gallery/08.JPG",
   "/gallery/09.JPG",
   "/gallery/10.JPG",
-  "/gallery/11.JPG",
   "/gallery/12.JPG",
   "/gallery/13.JPG",
   "/gallery/14.JPG",
@@ -68,5 +67,6 @@ const images = [
   "/gallery/61.jpg",
   "/gallery/62.jpg",
   "/gallery/63.jpg",
-
+  "/gallery/64.jpg",
+  "/gallery/65.JPG",
 ];
