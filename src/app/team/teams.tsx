@@ -41,14 +41,18 @@ export default function Teams({ cards }: TeamProps) {
 
   // Sort cards by role
   const facultyMentor = cards.find(card => /Faculty Mentor/i.test(card.description));
+  const coHeads = cards.filter(card => /\bCo-?Head\b/i.test(card.description));
   const captainByDesc = cards.find(card => /\bCaptain\b/i.test(card.description) && !/\bVice[-\s]?Captain\b/i.test(card.description));
   const viceCaptainByDesc = cards.find(card => /\bVice[-\s]?Captain\b/i.test(card.description));
+  const hasExplicitLeadership = coHeads.length > 0 || Boolean(captainByDesc) || Boolean(viceCaptainByDesc);
   const captain =
+    coHeads[0] ??
     captainByDesc ??
-    cards.find(card => ["Jayesh Sangave", "Harsh Chourasia"].includes(card.title));
+    (hasExplicitLeadership ? undefined : cards.find(card => ["Jayesh Sangave", "Harsh Chourasia"].includes(card.title)));
   const viceCaptain =
+    coHeads[1] ??
     viceCaptainByDesc ??
-    cards.find(card => ["Avnish Deshmukh", "Om Gunjal"].includes(card.title));
+    (hasExplicitLeadership ? undefined : cards.find(card => ["Avnish Deshmukh", "Om Gunjal"].includes(card.title)));
   const controlsMembers = cards.filter(card => 
     card.description.includes("Controls") &&
     !card.description.includes("Faculty Mentor") &&
@@ -211,14 +215,24 @@ export default function Teams({ cards }: TeamProps) {
         )}
 
         {/* Captain and Vice-Captain Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {captain && (
+        {captain && viceCaptain ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <TeamCard card={captain} id={id} setActive={setActive} />
-          )}
-          {viceCaptain && (
             <TeamCard card={viceCaptain} id={id} setActive={setActive} />
-          )}
-        </div>
+          </div>
+        ) : (
+          (captain || viceCaptain) && (
+            <div className="flex justify-center">
+              <div className="w-full md:w-[calc(50%-0.5rem)]">
+                <TeamCard
+                  card={(captain ?? viceCaptain)!}
+                  id={id}
+                  setActive={setActive}
+                />
+              </div>
+            </div>
+          )
+        )}
 
         {/* Other Members Grid */}
         <div className="space-y-8">
@@ -287,7 +301,7 @@ function TeamCard({
           <motion.p
             layoutId={`description-${card.title}-${id}`}
             className={`text-center text-base ${
-              card.description.includes("Captain") ? "text-purple-500" :
+              card.description.includes("Captain") || /\bCo-?Head\b/i.test(card.description) ? "text-purple-500" :
               card.description.includes("Circuits") ? "text-red-500" :
               card.description.includes("Controls") ? "text-yellow-500" :
               card.description.includes("Mech") ? "text-green-500" :
