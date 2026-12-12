@@ -304,6 +304,13 @@ export function AlumniSection() {
       linkedIn: "https://www.linkedin.com/in/abhimanyu-singh-20543072/",
     },
     {
+      title: "Rahul Katiyar",
+      src: "/alumni/Rahul-Katiyar.jpeg",
+      designation: "Entrepreneur - Bringup Labs, Software Lead - Sarkar Robotics",
+      location: "Delhi",
+      linkedIn: "https://www.linkedin.com/in/rahulkatiyar1995/",
+    },
+    {
       title: "Varun Gude",
       src: "/alumni/Varun-Gude.jpeg",
       designation: "Director at Avaj Innopack Private Limited",

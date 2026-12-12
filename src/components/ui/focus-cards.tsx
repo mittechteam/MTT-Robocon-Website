@@ -25,10 +25,15 @@ export const Card = React.memo(
 
     return (
       <div
-        onMouseEnter={() => setHovered(index)}
-        onMouseLeave={() => setHovered(null)}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHovered(index);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") setHovered(null);
+        }}
+        onClick={() => setHovered((prev) => (prev === index ? null : index))}
         className={cn(
-          "rounded-lg overflow-hidden relative bg-gray-100 dark:bg-neutral-900 aspect-square w-full transition-all duration-300 ease-out",
+          "rounded-lg overflow-hidden relative bg-gray-100 dark:bg-neutral-900 aspect-square w-full cursor-pointer transition-all duration-300 ease-out",
           hovered !== null && hovered !== index && "blur-sm scale-[0.98]"
         )}
       >
@@ -42,7 +47,7 @@ export const Card = React.memo(
         />
         <div
           className={cn(
-            "absolute inset-0 bg-black/50 flex flex-col text-left items-start py-4 px-4 transition-opacity duration-300",
+            "absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end text-left items-start p-4 transition-opacity duration-300",
             hovered === index ? "opacity-100" : "opacity-0"
           )}
         >
@@ -55,6 +60,7 @@ export const Card = React.memo(
                 href={card.linkedIn}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
               >
                 <LinkedinIcon className="text-blue-400 cursor-pointer" />
               </Link>
@@ -86,7 +92,7 @@ export function FocusCards({ cards }: { cards: Card[] }) {
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:max-w-7xl mx-auto md:px-8 w-full rounded-lg">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-sm sm:max-w-none md:max-w-7xl mx-auto px-4 sm:px-6 md:px-8 w-full rounded-lg">
       {cards.map((card, index) => (
         <Card
           key={card.title}
