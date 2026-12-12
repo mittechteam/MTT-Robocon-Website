@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { LinkedinIcon } from "lucide-react";
 import Link from "next/link";
@@ -16,44 +16,60 @@ export const Card = React.memo(
     index: number;
     hovered: number | null;
     setHovered: React.Dispatch<React.SetStateAction<number | null>>;
-  }) => (
-    <div
-      onMouseEnter={() => setHovered(index)}
-      onMouseLeave={() => setHovered(null)}
-      className={cn(
-        "rounded-lg relative bg-gray-100 dark:bg-neutral-900 h-60 md:h-96 transition-all duration-300 ease-out max-w-5xl",
-        hovered !== null && hovered !== index && "blur-sm scale-[0.98]"
-      )}
-    >
-      <Image
-        src={card.src}
-        alt={card.title}
-        fill
-        className="object-cover absolute inset-0 h-full sm:h-48 md:h-96 rounded-lg"
-      />
+  }) => {
+    const [imgFailed, setImgFailed] = useState(false);
+
+    useEffect(() => {
+      setImgFailed(false);
+    }, [card.src]);
+
+    return (
       <div
+        onMouseEnter={() => setHovered(index)}
+        onMouseLeave={() => setHovered(null)}
         className={cn(
-          "absolute inset-0 bg-black/50 flex flex-col text-left items-start py-8 px-4 transition-opacity duration-300",
-          hovered === index ? "opacity-100" : "opacity-0"
+          "rounded-lg overflow-hidden relative bg-gray-100 dark:bg-neutral-900 aspect-square w-full transition-all duration-300 ease-out",
+          hovered !== null && hovered !== index && "blur-sm scale-[0.98]"
         )}
       >
-        <div className="flex justify-between w-full">
-          <div className="text-xs md:text-sm font-bold bg-clip-text text-red-700 bg-gradient-to-b from-neutral-50 to-neutral-200">
-            {card.title}
+        <Image
+          src={imgFailed ? "/alumni/placeholder.svg" : card.src}
+          alt={card.title}
+          fill
+          onError={() => setImgFailed(true)}
+          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
+          className="object-cover object-top absolute inset-0 rounded-lg"
+        />
+        <div
+          className={cn(
+            "absolute inset-0 bg-black/50 flex flex-col text-left items-start py-4 px-4 transition-opacity duration-300",
+            hovered === index ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="flex justify-between w-full">
+            <div className="text-xs md:text-sm font-bold bg-clip-text text-red-700 bg-gradient-to-b from-neutral-50 to-neutral-200">
+              {card.title}
+            </div>
+            {card.linkedIn && (
+              <Link
+                href={card.linkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <LinkedinIcon className="text-blue-400 cursor-pointer" />
+              </Link>
+            )}
           </div>
-          <Link href={card.linkedIn}>
-            <LinkedinIcon className="text-blue-400 cursor-pointer" />
-          </Link>
-        </div>
-        <div className="text-xs md:text-sm font-medium bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200">
-          {card.designation}
-        </div>
-        <div className="text-xs md:text-sm font-normal bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200">
-          {card.location}
+          <div className="text-xs md:text-sm font-medium bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200">
+            {card.designation}
+          </div>
+          <div className="text-xs md:text-sm font-normal bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200">
+            {card.location}
+          </div>
         </div>
       </div>
-    </div>
-  )
+    );
+  }
 );
 
 Card.displayName = "Card";
@@ -70,7 +86,7 @@ export function FocusCards({ cards }: { cards: Card[] }) {
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 md:max-w-7xl mx-auto md:px-8 w-full rounded-lg">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:max-w-7xl mx-auto md:px-8 w-full rounded-lg">
       {cards.map((card, index) => (
         <Card
           key={card.title}
