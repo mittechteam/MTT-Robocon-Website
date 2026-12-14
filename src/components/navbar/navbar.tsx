@@ -10,7 +10,7 @@ import { ChevronDown } from "lucide-react";
 
 export function NavbarDemo() {
   return (
-    <div className="absolute top-0 left-0 right-0 z-40">
+    <div className="absolute top-0 left-0 right-0 z-40 pointer-events-none">
       <Navbar />
     </div>
   );
@@ -32,7 +32,12 @@ function Navbar({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("max-w-2xl mx-auto font-spaceGrotesk py-4", className)}>
+    <div
+      className={cn(
+        "max-w-2xl mx-auto font-spaceGrotesk py-4 pointer-events-auto",
+        className
+      )}
+    >
       <Menu>
         <TransitionLink href="/" label="Home" />
 
@@ -63,10 +68,17 @@ function Navbar({ className }: { className?: string }) {
               >
                 <button
                   type="button"
-                  onClick={() => handleNavigate("/team?team=2025-26")}
+                  onClick={() => handleNavigate("/team?team=current")}
                   className="py-1 text-left text-sm font-spaceGrotesk text-gray-300 hover:text-[#c73808]"
                 >
                   Current Team
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNavigate("/team?team=2025-26")}
+                  className="mt-1 py-1 text-left text-sm font-spaceGrotesk text-gray-300 hover:text-[#c73808]"
+                >
+                  2025–26 Team
                 </button>
                 <button
                   type="button"

@@ -18,7 +18,7 @@ const page = () => {
         <p className="text-3xl lg:text-5xl font-semibold mb-4 text-white">
           Our <span className="text-red-500">Alumni</span>
         </p>
-        <p className="text-white dark:text-neutral-300 text-sm md:text-base text-justify py-4">
+        <p className="text-white dark:text-neutral-300 text-sm md:text-base text-justify py-4 max-w-sm sm:max-w-none md:max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
           Our alumni have gone on to achieve remarkable success in various
           fields across the globe. From pioneering technological advancements to
           leading major corporations, they continue to make significant

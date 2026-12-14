@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import NavigationWrapper from "@/components/navbar/navigation-wraper";
 import Image from "next/image";
@@ -24,9 +25,30 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TFBR28PM"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        <Script
+          id="gtm-loader"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TFBR28PM"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <div className="min-h-screen relative bg-black dark:bg-white bg-dot-white/[0.2] dark:bg-dot-white/[0.2] overflow-hidden">
-          <Link href="/">
-            <div className="absolute top-4 left-10 z-40 cursor-pointer">
+          <Link href="/" aria-label="Go to Home">
+            <div className="absolute top-4 left-10 z-50 cursor-pointer">
               <Image src={MTTlogo} alt="MTT-Logo" width={75} height={75} />
             </div>
           </Link>
