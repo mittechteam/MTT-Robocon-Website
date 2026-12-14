@@ -1,6 +1,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import Carousel from "@/components/logoCarousel/carousel";
+import IndustryUniversityReach from "@/components/logoCarousel/connects";
 import GradualSpacing from "@/components/ui/gradual-spacing";
 import {
   Instagram,
@@ -104,6 +105,7 @@ export default function Page() {
         <HeroVideoDialogDemo />
       </div>
       <Carousel />
+      <IndustryUniversityReach />
     </>
   );
 }

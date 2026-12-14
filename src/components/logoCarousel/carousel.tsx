@@ -24,31 +24,21 @@ const Carousel: React.FC = () => {
           Their support drives innovation and empowers us to create meaningful
           impact. Thank you for being a key part of our journey!
         </p>
-        <div className="flex overflow-hidden select-none">
-          <div className="flex shrink-0 items-center justify-around whitespace-nowrap animate-marquee">
-            {logos.concat(logos).map((logo, index) => (
-              <div key={index} className="mx-4">
-                <Image
-                  src={logo}
-                  alt={`Partner logo ${index + 1}`}
-                  width={200}
-                  height={200}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="flex shrink-0 items-center justify-around whitespace-nowrap animate-marquee">
-            {logos.concat(logos).map((logo, index) => (
-              <div key={index + logos.length} className="mx-4">
-                <Image
-                  src={logo}
-                  alt={`Partner logo ${index + 1}`}
-                  width={200}
-                  height={200}
-                />
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 items-center justify-items-center py-4">
+          {logos.map((logo, index) => (
+            <div
+              key={index}
+              className="flex items-center justify-center p-2 transition-transform duration-300 hover:scale-105"
+            >
+              <Image
+                src={logo}
+                alt={`Sponsor logo ${index + 1}`}
+                width={180}
+                height={180}
+                className="h-20 sm:h-24 w-auto object-contain"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </div>
