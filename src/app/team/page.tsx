@@ -444,6 +444,27 @@ const cards = [
   },
   {
     description: "Mech",
+    title: "Prithviraj Patil",
+    src: "/team/Prithviraj-Patil.jpg",
+    ctaLink: "https://www.linkedin.com/in/prithviraj-patil-254703250",
+    content: () => {
+      return (
+        <p>
+          Prithviraj Patil is a Robotics and Automation graduate and former
+          Captain of the MIT Tech Team. As part of the Dynamics Department, he
+          contributed to mechanical design, technical development, and robot
+          fabrication. Alongside his technical responsibilities, he handled team
+          finances, resource management and operational coordination,
+          contributing to the team&apos;s overall functioning. His work involved
+          taking concepts from CAD design through prototyping, manufacturing and
+          assembly. He currently works as a Mechanical Design Engineer in the
+          robotics industry.
+        </p>
+      );
+    },
+  },
+  {
+    description: "Mech",
     title: "Rameshwar Patil",
     src: "/team/Rameshwar Patil.jpg",
     ctaLink: "https://www.linkedin.com/in/rameshwar-patil-0000000002/",
@@ -498,6 +519,7 @@ const team2025_26Cards: typeof cards = [
   ...cards
     .filter((card) => {
       const removed = new Set([
+        "Prithviraj Patil",
         "Rameshwar Patil",
         "Aaditya Patil",
         "Sujal Bafna",
@@ -848,7 +870,13 @@ const batchCards: Record<BatchValue, typeof cards> = {
       "Aditya Naik",
       "Shravani Pachpute",
     ],
-    ["Rameshwar Patil", "Rutu Shirke", "Vishweshwar Patil", "Aaditya Patil"],
+    [
+      "Prithviraj Patil",
+      "Rameshwar Patil",
+      "Rutu Shirke",
+      "Vishweshwar Patil",
+      "Aaditya Patil",
+    ],
     ["Swapnaja Magarde", "Vedant Pawar", "Harshada Gaikwad"],
   ].reduce(
     (acc, order) => reorderByTitles(acc, order),
