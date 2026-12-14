@@ -842,9 +842,8 @@ const currentTeamCards: typeof cards = reorderByTitles(
             S. Balamurugan possesses a strong foundation in embedded systems,
             with hands-on experience in embedded programming using HAL drivers
             and register-level coding. He actively contributes to operational
-            and non-technical aspects of the team, including finance and
-            management (F&amp;M) for the club, ensuring the smooth functioning
-            of the team.
+            and non-technical aspects of the club, ensuring the smooth
+            functioning of the team.
           </p>
         );
       },
