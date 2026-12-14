@@ -13,7 +13,7 @@ const Footer = () => {
       <div>
         <hr className="border-t border-gray-600" />
         <div className="text-neutral-400 text-center md:text-left text-sm ml-10 m-5">
-          &copy; 2024 MIT-WPU Tech Team. Developed with ❤️ by{" "}
+          &copy; 2027 MIT Tech Team. Developed with ❤️ by{" "}
           <LinkPreview
             url="https://mehul-uttam-portfolio.vercel.app/"
             className="text-blue-300"
