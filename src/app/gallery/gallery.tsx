@@ -36,7 +36,6 @@ const images = [
   "/gallery/03.JPG",
   "/gallery/45.jpg",
   "/gallery/21.png",
-  "/gallery/54.jpg",
   "/gallery/09.JPG",
   "/gallery/35.jpg",
   "/gallery/62.jpg",
